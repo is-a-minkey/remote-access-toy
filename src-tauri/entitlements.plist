@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      IMPORTANT: Accessibility and Screen Recording access are governed by
+      TCC (Transparency, Consent, and Control), not by entitlements. There is
+      no entitlement key that pre-grants them, and App Sandbox actively
+      breaks the Accessibility prompt (AXIsProcessTrustedWithOptions returns
+      false forever for sandboxed processes per Apple's own developer
+      forums). So:
+        - This app is NOT sandboxed (no com.apple.security.app-sandbox key).
+        - Accessibility + Screen Recording are requested at runtime
+          (see src/elevation.rs) and must be approved once, locally, in
+          System Settings > Privacy & Security. That's true for every
+          remote-support tool on macOS, including TeamViewer/AnyDesk.
+      What IS below are the Hardened Runtime exceptions needed to notarize
+      a non-App-Store build.
+    -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <false/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <false/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <false/>
+    <!-- Needed if you use AppleScript (osascript) for the local sudo-style
+         elevation prompt, as this project does in elevation.rs. -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+</dict>
+</plist>

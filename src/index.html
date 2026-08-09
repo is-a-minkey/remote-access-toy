@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remote Access</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <nav class="modeswitch">
+        <button id="tab-host" class="tab active" data-mode="host">Host this machine</button>
+        <button id="tab-client" class="tab" data-mode="client">Connect to a machine</button>
+      </nav>
+
+      <!-- ============ HOST VIEW ============ -->
+      <section id="view-host" class="view active">
+        <div class="panel identity">
+          <div class="identity-row">
+            <div class="identity-field">
+              <label>Connection ID</label>
+              <div id="host-id" class="mono big">— — — — — — — — —</div>
+            </div>
+            <div class="identity-field">
+              <label>Passcode</label>
+              <div id="host-passcode" class="mono big">— — — — — —</div>
+            </div>
+          </div>
+          <div class="identity-status">
+            <span id="host-status-dot" class="dot"></span>
+            <span id="host-status-text">Not hosting</span>
+          </div>
+          <button id="btn-toggle-host" class="btn primary">Start hosting</button>
+        </div>
+
+        <div class="panel toggles">
+          <label class="switch-row">
+            <span>Allow control elevation</span>
+            <input type="checkbox" id="toggle-elevation" />
+          </label>
+          <label class="switch-row">
+            <span>Require manual approval for new connections</span>
+            <input type="checkbox" id="toggle-approval" checked />
+          </label>
+        </div>
+
+        <div class="panel clients">
+          <h2>Connected clients</h2>
+          <ul id="client-list" class="client-list">
+            <li class="empty">No one is connected</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CLIENT VIEW ============ -->
+      <section id="view-client" class="view">
+        <div id="client-connect" class="panel connect-form">
+          <h2>Connect to a remote machine</h2>
+          <input id="input-address" type="text" placeholder="Host address, e.g. 192.168.1.10:7878" />
+          <input id="input-passcode" type="text" placeholder="Passcode" maxlength="6" />
+          <button id="btn-connect" class="btn primary">Connect</button>
+          <p id="client-connect-status" class="hint"></p>
+          <button id="btn-gen-bat" class="btn secondary">Generate .bat shortcut</button>
+          <p class="hint">Creates a double-click-to-connect file for these details, for your own reuse -- not for sending to someone else's machine.</p>
+          <textarea id="bat-output" class="bat-output hidden" readonly rows="3"></textarea>
+        </div>
+
+        <div id="client-session" class="viewer hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label for="select-quality">Quality</label>
+              <select id="select-quality">
+                <option value="low">Low · 10fps</option>
+                <option value="balanced" selected>Balanced · 15fps</option>
+                <option value="high">High · 24fps</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-cad" title="Send Ctrl+Alt+Del to the host">Ctrl+Alt+Del</button>
+              <button id="btn-elevate" title="Ask the host to approve elevated access">Request Elevation</button>
+              <button id="btn-disconnect" class="danger">Disconnect</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="remote-canvas"></canvas>
+            <div id="client-overlay" class="overlay hidden"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

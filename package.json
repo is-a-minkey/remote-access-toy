@@ -1,0 +1,19 @@
+{
+  "name": "remote-access-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cross-platform remote access / remote support desktop application",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  }
+}

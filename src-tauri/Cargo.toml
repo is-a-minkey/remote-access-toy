@@ -1,0 +1,60 @@
+[package]
+name = "remote-access-app"
+version = "0.1.0"
+description = "Cross-platform remote access / remote support desktop application"
+authors = ["you"]
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "remote_access_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "time", "process", "macros"] }
+tokio-tungstenite = "0.24"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Desktop-only: enigo has no Android backend, and xcap's capture APIs
+# (Desktop Duplication / ScreenCaptureKit / X11 / PipeWire) don't exist on
+# Android either -- screen capture there goes through MediaProjection via
+# the Kotlin bridge in mobile.rs instead. Keeping these target-gated means
+# the Android build doesn't try to compile crates that were never going to
+# support it.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+enigo = "0.2"
+xcap = "0.0.14"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+# Windows-only: needed for ShellExecuteExW (UAC "runas") and SendSAS (Ctrl+Alt+Del).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Android-only: JNI plumbing for the mobile plugin bridge (see src/mobile.rs).
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+# Linux-only: xcap needs these at runtime for X11/PipeWire capture (see README for apt packages).
+[target.'cfg(target_os = "linux")'.dependencies]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

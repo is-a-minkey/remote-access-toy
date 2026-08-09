@@ -1,0 +1,43 @@
+<!--
+  This is NOT a complete manifest -- it's the additions to merge into the
+  one `cargo tauri android init` generates at
+  gen/android/app/src/main/AndroidManifest.xml (which already has the
+  <application> tag, the main activity, internet permission, etc.).
+  Merge the <uses-permission> tags in as siblings of what's already there,
+  and the <service> tags inside the existing <application> block.
+-->
+
+<!-- Screen capture (MediaProjection). FOREGROUND_SERVICE_MEDIA_PROJECTION
+     is required from Android 14 (API 34) specifically for this foreground
+     service type -- see ScreenCaptureService.kt. -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+<application>
+    <!-- ... existing generated content (MainActivity, etc.) stays here ... -->
+
+    <service
+        android:name=".ScreenCaptureService"
+        android:enabled="true"
+        android:exported="false"
+        android:foregroundServiceType="mediaProjection" />
+
+    <!--
+      Scaffolding only -- see RemoteAccessAccessibilityService.kt for why
+      this is registered but not wired to do anything. Safe to leave
+      declared-but-inert, or remove entirely if you'd rather not have it
+      present at all; either is fine given the service does nothing.
+    -->
+    <service
+        android:name=".RemoteAccessAccessibilityService"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        android:exported="false">
+        <intent-filter>
+            <action android:name="android.accessibilityservice.AccessibilityService" />
+        </intent-filter>
+        <meta-data
+            android:name="android.accessibilityservice"
+            android:resource="@xml/accessibility_service_config" />
+    </service>
+</application>

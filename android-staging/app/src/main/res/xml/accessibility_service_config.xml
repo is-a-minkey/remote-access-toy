@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deliberately minimal, matching RemoteAccessAccessibilityService.kt: no
+  canPerformGestures, no canRetrieveWindowContent. The service doesn't use
+  either capability, so it doesn't request either -- if you add gesture
+  dispatch yourself later (see the .kt file's doc comment), add
+  android:canPerformGestures="true" here at the same time.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="false"
+    android:canPerformGestures="false"
+    android:notificationTimeout="100"
+    android:description="@string/accessibility_service_description" />

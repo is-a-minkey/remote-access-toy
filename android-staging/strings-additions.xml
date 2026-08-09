@@ -1,0 +1,3 @@
+<!-- Add this inside the existing <resources> block in
+     gen/android/app/src/main/res/values/strings.xml -->
+<string name="accessibility_service_description">Reserved for future use. This build does not use accessibility services to control the device -- see the app README.</string>
