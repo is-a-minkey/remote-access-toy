@@ -97,36 +97,17 @@ jobs:
       - name: Install frontend + Tauri CLI
         run: npm install
 
-      - name: Copy staged Android sources into gen/android
-        run: |
-          npx tauri android init
-          # android-staging/ holds the hand-written plugin Kotlin + config
-          # this repo adds on top of what `tauri android init` scaffolds --
-          # see README > Android for what's generated vs. what's staged here.
-          cp -r android-staging/app/src/main/java/com/example/remoteaccess \
-            src-tauri/gen/android/app/src/main/java/com/example/
-          mkdir -p src-tauri/gen/android/app/src/main/res/xml
-          cp android-staging/app/src/main/res/xml/accessibility_service_config.xml \
-            src-tauri/gen/android/app/src/main/res/xml/
-          echo "::notice::AndroidManifest-additions.xml and strings-additions.xml still need to be merged by hand (or scripted) into the generated files -- see README > Android."
-
-      - name: Set up signing keystore
-        if: github.ref == 'refs/heads/release'
+      - name: Build, align, and sign APK
         env:
+          ANDROID_KEYSTORE: src-tauri/gen/android/keystore.jks
           ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
-        run: |
-          echo "$ANDROID_KEY_BASE64" | base64 -d > src-tauri/gen/android/keystore.jks
-          cat >> src-tauri/gen/android/keystore.properties <<EOF
-          password=${{ secrets.ANDROID_KEY_PASSWORD }}
-          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
-          storeFile=keystore.jks
-          EOF
-
-      - name: Build APK
-        run: npx tauri android build --apk
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: bash scripts/build-android-apk.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          path: dist/android/**/*.apk

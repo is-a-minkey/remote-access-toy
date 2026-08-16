@@ -215,9 +215,20 @@ cargo tauri android dev     # deploy to a device/emulator with live reload
 cargo tauri android build --apk
 ```
 
-The `.github/workflows/build.yml` `build-android` job automates this exact
-sequence (it's a normal GitHub-hosted runner, so it has real access to the
-Android SDK/Gradle infrastructure this sandbox doesn't).
+For a one-command local or CI build that also merges the staged Android
+fragments, compiles the APK, downloads `uber-apk-signer` from GitHub, then
+zipaligns and signs the result, run:
+
+```bash
+npm run android:apk
+```
+
+By default the script creates a local development keystore under
+`src-tauri/gen/android/remote-access-release.jks`. For release signing, set
+`ANDROID_KEYSTORE`, `ANDROID_KEY_ALIAS`, `ANDROID_STORE_PASSWORD`, and
+`ANDROID_KEY_PASSWORD` before running it. The signed APK is written to
+`dist/android/`. The `.github/workflows/build.yml` `build-android` job uses
+the same script on a GitHub-hosted runner with Android SDK/Gradle available.
 
 ### Validation gap
 
