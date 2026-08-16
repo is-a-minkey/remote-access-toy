@@ -21,22 +21,11 @@
     ],
     "security": {
       "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:"
-    },
-    "trayIcon": {
-      "iconPath": "icons/tray-icon.png",
-      "tooltip": "Remote Access"
     }
   },
   "bundle": {
     "active": true,
     "targets": ["nsis", "dmg", "app", "deb", "appimage"],
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ],
     "publisher": "your-org",
     "category": "DeveloperTool",
     "shortDescription": "Cross-platform remote access & support",
