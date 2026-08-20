@@ -8,7 +8,8 @@
     "dev": "tauri dev",
     "build": "tauri build",
     "build:debug": "tauri build --debug",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "android:apk": "bash scripts/build-android-apk.sh"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"
